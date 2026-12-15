@@ -27,7 +27,7 @@ export function FaktenKarte({ titel, fakten }) {
   return <section className="fakten-karte">
     <h2>{titel}</h2>
     <div className="fakten-text" key={index}>{fakten[index]}</div>
-    <div className="fakten-fortschritt" aria-hidden="true"><span key={index} style={{animationPlayState:pause?"paused":"running"}} /></div>
+    <div className="fakten-fortschritt" aria-hidden="true"><span key={`${index}-${pause}`} style={{animationPlayState:pause?"paused":"running"}} /></div>
     <div className="fakten-steuerung">
       <button type="button" aria-label="Vorheriger Fakt" onClick={()=>setIndex(i=>(i+fakten.length-1)%fakten.length)}>‹</button>
       <span>{index+1} / {fakten.length}</span>
