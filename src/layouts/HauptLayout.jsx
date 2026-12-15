@@ -4,8 +4,17 @@ import "./HauptLayout.css";
 
 export default function HauptLayout({ children, hideRight = false, rightContent = null }) {
   const location = useLocation();
-  const today = new Date();
-  const christmas = today.getMonth() === 11 || (today.getMonth() === 0 && today.getDate() <= 6);
+  const [today, setToday] = useState(() => new Date());
+  useEffect(() => {
+    const timer = setInterval(() => setToday(new Date()), 30000);
+    return () => clearInterval(timer);
+  }, []);
+  const parts = new Intl.DateTimeFormat("de-DE", {timeZone:"Europe/Berlin",year:"numeric",month:"numeric",day:"numeric"}).formatToParts(today);
+  const datePart = type => Number(parts.find(p => p.type === type).value);
+  const month = datePart("month"), day = datePart("day"), year = datePart("year");
+  const christmas = month === 12 && day < 28;
+  const silvester = (month === 12 && day >= 28) || (month === 1 && day <= 6);
+  const newYear = month === 12 ? year + 1 : year;
   const [isMenuOpen, setIsMenuOpen] = useState(false); // 🆕 Zustand fürs Burger-Menü
 
   const toggleMenu = () => setIsMenuOpen((open) => !open);
@@ -18,9 +27,17 @@ export default function HauptLayout({ children, hideRight = false, rightContent 
   }, [isMenuOpen]); // 🆕 Menü öffnen/schließen
 
   return (
-    <div className={`rahmen${christmas ? " weihnachtszeit" : ""}`}>
+    <div className={`rahmen${christmas ? " weihnachtszeit" : silvester ? " silvesterzeit" : ""}`}>
       {christmas && <div className="weihnachts-schnee" aria-hidden="true">
         {Array.from({ length: 42 }, (_, i) => <span key={i} style={{ left: `${(i * 37 + 11) % 100}%`, fontSize: `${8 + (i * 7) % 15}px`, animationDuration: `${9 + (i * 3) % 12}s`, animationDelay: `-${(i * 7) % 20}s`, opacity: 0.35 + (i % 5) * 0.12 }}>❄</span>)}
+      </div>}
+      {silvester && <div className="silvester-funken" aria-hidden="true">
+        {Array.from({length:48}, (_,i) => {
+          const group = Math.floor(i / 12);
+          const angle = (i % 12) * Math.PI / 6;
+          const radius = 45 + (i % 3) * 22;
+          return <i key={i} style={{left:`${[17,82,12,88][group]}%`,top:`${[20,34,72,78][group]}%`,color:i%2?"#c5a052":"#b9c5cc","--dx":`${Math.cos(angle)*radius}px`,"--dy":`${Math.sin(angle)*radius}px`,animationDelay:`${group*1.25}s`}} />;
+        })}
       </div>}
       {/* Kopfbereich */}
       <header className="kopf">
@@ -42,6 +59,8 @@ export default function HauptLayout({ children, hideRight = false, rightContent 
       </div>
 
       {christmas && <div className="weihnachts-gruss"><span aria-hidden="true">✦</span> Frohe Weihnachten und ein glückliches neues Jahr wünscht eure Hochland Imkerei Heistern! <span aria-hidden="true">✦</span></div>}
+
+      {silvester && <div className="silvester-gruss">{month === 12 ? "Wir wünschen euch einen guten Rutsch ins neue Jahr" : "Wir wünschen euch ein frohes und gesundes neues Jahr"} <strong>{newYear}!</strong> – Eure Hochland Imkerei Heistern</div>}
 
       {/* Navigation (Desktop) */}
       <nav className="navigation" aria-label="Hauptnavigation">
