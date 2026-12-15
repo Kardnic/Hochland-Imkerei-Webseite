@@ -1,12 +1,14 @@
 import React from "react";
 import HauptLayout from "../layouts/HauptLayout";
-import "../layouts/WissenHonig.css";
+import { WissenKopf, WissenNavigation, WissenQuiz, HonigRechner } from "../layouts/WissenModern";
 
 export default function WissenHonig() {
   return (
     <HauptLayout>
-      <div className="wissen-container">
-        <h1>Wissenswertes über Honig</h1>
+      <div className="wissen-container wissen-modern">
+        <WissenKopf thema="Honig" icon="🍯" titel="Vom Nektar zum Honig" untertitel="Entdeckt, wie Honig entsteht, warum jede Sorte anders schmeckt und wie ihr ihn richtig lagert." />
+        <WissenNavigation aktiv="Honig" />
+        <HonigRechner />
 
         <p className="einleitung">
           Honig ist eines der ältesten und natürlichsten Lebensmittel der Welt.
