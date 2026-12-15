@@ -1,12 +1,14 @@
 import React from "react";
 import HauptLayout from "../layouts/HauptLayout";
-import "../layouts/WissenBienen.css"; // <-- NEUE CSS-Datei
+import { WissenKopf, WissenNavigation, WissenQuiz, HonigRechner } from "../layouts/WissenModern";
 
 export default function WissenBienen() {
   return (
     <HauptLayout>
-      <div className="wissen-container">
-        <h1>Wissenswertes über Bienen</h1>
+      <div className="wissen-container wissen-modern">
+        <WissenKopf thema="Bienen" icon="🐝" titel="Die faszinierende Welt der Bienen" untertitel="Entdeckt das Leben im Bienenvolk, seine Aufgaben und den Rhythmus der Jahreszeiten." />
+        <WissenNavigation aktiv="Bienen" />
+        <WissenQuiz frage="Wie teilen Bienen ihren Artgenossinnen eine Futterquelle mit?" antworten={["Durch den Schwänzeltanz","Durch Klopfen","Durch Farbwechsel"]} richtig={0} erklaerung="Der Schwänzeltanz vermittelt Informationen über Richtung und Entfernung." />
         <p className="einleitung">
           Die Honigbiene ist eines der faszinierendsten und zugleich wichtigsten
           Lebewesen unserer Erde. Ohne sie gäbe es viele unserer Früchte,
