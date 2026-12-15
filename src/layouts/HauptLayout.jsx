@@ -4,6 +4,8 @@ import "./HauptLayout.css";
 
 export default function HauptLayout({ children, hideRight = false, rightContent = null }) {
   const location = useLocation();
+  const today = new Date();
+  const christmas = today.getMonth() === 11 || (today.getMonth() === 0 && today.getDate() <= 6);
   const [isMenuOpen, setIsMenuOpen] = useState(false); // 🆕 Zustand fürs Burger-Menü
 
   const toggleMenu = () => setIsMenuOpen((open) => !open);
@@ -16,7 +18,10 @@ export default function HauptLayout({ children, hideRight = false, rightContent 
   }, [isMenuOpen]); // 🆕 Menü öffnen/schließen
 
   return (
-    <div className="rahmen">
+    <div className={`rahmen${christmas ? " weihnachtszeit" : ""}`}>
+      {christmas && <div className="weihnachts-schnee" aria-hidden="true">
+        {Array.from({ length: 42 }, (_, i) => <span key={i} style={{ left: `${(i * 37 + 11) % 100}%`, fontSize: `${8 + (i * 7) % 15}px`, animationDuration: `${9 + (i * 3) % 12}s`, animationDelay: `-${(i * 7) % 20}s`, opacity: 0.35 + (i % 5) * 0.12 }}>❄</span>)}
+      </div>}
       {/* Kopfbereich */}
       <header className="kopf">
         <div className="logo">
@@ -35,6 +40,8 @@ export default function HauptLayout({ children, hideRight = false, rightContent 
       <div className="headerbild">
         <img src="/Bilder/headerBild.jpg" alt="Bienen und Imkerei" decoding="async" />
       </div>
+
+      {christmas && <div className="weihnachts-gruss"><span aria-hidden="true">✦</span> Frohe Weihnachten und ein glückliches neues Jahr wünscht eure Hochland Imkerei Heistern! <span aria-hidden="true">✦</span></div>}
 
       {/* Navigation (Desktop) */}
       <nav className="navigation" aria-label="Hauptnavigation">
