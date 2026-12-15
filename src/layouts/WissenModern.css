@@ -30,10 +30,9 @@
 .wissen-modern .fakten-karte{display:flex;flex-direction:column;min-height:235px;box-sizing:border-box;background:linear-gradient(145deg,#fff,#f5f8ee);border:1px solid #dce5d2;border-radius:16px;padding:clamp(16px,3vw,26px);margin:0 0 18px;box-shadow:0 4px 16px #284b3010}
 .fakten-karte h2{color:#285135;font-size:1.15rem;margin:0 0 14px;text-align:left}
 .fakten-text{flex:1;display:flex;align-items:center;font-size:clamp(1.15rem,2.5vw,1.55rem);font-weight:600;line-height:1.5;padding:10px 0 22px;animation:fakten-einblenden .35s ease}
-.fakten-fortschritt{height:5px;background:#dce5d2;border-radius:5px;overflow:hidden}
-.fakten-fortschritt span{display:block;height:100%;background:#b88a30;transform-origin:left;animation:fakten-laden 7s linear forwards}
 .fakten-steuerung{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:12px;color:#526c43;font-size:.8rem}
 .fakten-steuerung button{font:inherit;min-height:32px;min-width:32px;padding:4px 9px;border:1px solid #dce5d2;border-radius:8px;background:white;color:#285135;cursor:pointer}
-@keyframes fakten-laden{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-@keyframes fakten-einblenden{from{opacity:0}to{opacity:1}}
-@media(prefers-reduced-motion:reduce){.fakten-text,.fakten-fortschritt span{animation:none}.fakten-fortschritt span{display:none}}
+@keyframes fakten-einblenden{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+.fakten-text.fakten-ausblenden{animation:fakten-ausblenden .35s ease forwards}
+@keyframes fakten-ausblenden{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-9px)}}
+@media(prefers-reduced-motion:reduce){.fakten-text,.fakten-text.fakten-ausblenden{animation:none}}
