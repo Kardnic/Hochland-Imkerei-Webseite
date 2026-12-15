@@ -19,20 +19,35 @@ export function HonigRechner(){
 export function FaktenKarte({ titel, fakten }) {
   const [index, setIndex] = useState(0);
   const [pause, setPause] = useState(false);
+  const [wechsel, setWechsel] = useState(0);
+  const move = direction => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setIndex(i => (i + direction + fakten.length) % fakten.length);
+    } else {
+      setWechsel(direction);
+    }
+  };
   useEffect(() => {
-    if (pause || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const timer = setInterval(() => setIndex(i => (i + 1) % fakten.length), 7000);
-    return () => clearInterval(timer);
-  }, [pause, fakten.length, index]);
+    if (pause || wechsel || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = setTimeout(() => setWechsel(1), 7000);
+    return () => clearTimeout(timer);
+  }, [pause, wechsel, index]);
+  useEffect(() => {
+    if (!wechsel) return;
+    const timer = setTimeout(() => {
+      setIndex(i => (i + wechsel + fakten.length) % fakten.length);
+      setWechsel(0);
+    }, 350);
+    return () => clearTimeout(timer);
+  }, [wechsel, fakten.length]);
   return <section className="fakten-karte">
     <h2>{titel}</h2>
-    <div className="fakten-text" key={index}>{fakten[index]}</div>
-    <div className="fakten-fortschritt" aria-hidden="true"><span key={`${index}-${pause}`} style={{animationPlayState:pause?"paused":"running"}} /></div>
+    <div className={`fakten-text${wechsel ? " fakten-ausblenden" : ""}`} key={index}>{fakten[index]}</div>
     <div className="fakten-steuerung">
-      <button type="button" aria-label="Vorheriger Fakt" onClick={()=>setIndex(i=>(i+fakten.length-1)%fakten.length)}>‹</button>
+      <button type="button" aria-label="Vorheriger Fakt" disabled={!!wechsel} onClick={()=>move(-1)}>‹</button>
       <span>{index+1} / {fakten.length}</span>
       <button type="button" onClick={()=>setPause(p=>!p)}>{pause?"Weiter":"Pause"}</button>
-      <button type="button" aria-label="Nächster Fakt" onClick={()=>setIndex(i=>(i+1)%fakten.length)}>›</button>
+      <button type="button" aria-label="Nächster Fakt" disabled={!!wechsel} onClick={()=>move(1)}>›</button>
     </div>
   </section>;
 }
