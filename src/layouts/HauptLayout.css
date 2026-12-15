@@ -752,7 +752,7 @@ img, video, iframe { max-width: 100%; }
 }
 
 
-/* Weihnachtszeit: automatisch im Dezember und bis einschließlich 6. Januar. */
+/* Weihnachtszeit: automatisch vom 1. bis 27. Dezember. */
 .weihnachtszeit .weihnachts-gruss {
   grid-column: 1 / -1;
   background: linear-gradient(110deg, #173e2b, #28563a, #173e2b);
@@ -794,3 +794,33 @@ img, video, iframe { max-width: 100%; }
 @media (prefers-reduced-motion: reduce), print {
   .weihnachts-schnee { display: none; }
 }
+
+/* Jahreswechsel: dezente goldene und silberne Funken, ohne Klicks abzufangen. */
+.silvesterzeit .silvester-gruss {
+  grid-column: 1 / -1;
+  background: linear-gradient(110deg,#172b30,#29433d,#172b30);
+  color:#fff5d8;
+  text-align:center;
+  padding:12px 16px;
+  font-weight:600;
+  line-height:1.5;
+  border-block:1px solid #c9a65a;
+}
+.silvester-gruss strong { color:#f4d18a; }
+.silvester-funken { position:fixed; inset:0; z-index:1000; pointer-events:none; overflow:hidden; }
+.silvester-funken i {
+  position:absolute; width:4px; height:4px; border-radius:50%;
+  background:currentColor; opacity:0;
+  box-shadow:0 0 5px currentColor;
+  animation:silvester-funkeln 5s ease-out infinite;
+}
+@keyframes silvester-funkeln {
+  0%, 12% { opacity:0; transform:translate(0,0) scale(.3); }
+  20% { opacity:.8; }
+  48%, 100% { opacity:0; transform:translate(var(--dx),var(--dy)) scale(.5); }
+}
+@media(max-width:900px) {
+  .silvester-funken i:nth-child(n+25){display:none}
+  .silvesterzeit .silvester-gruss{font-size:.88rem}
+}
+@media(prefers-reduced-motion:reduce), print { .silvester-funken{display:none} }
