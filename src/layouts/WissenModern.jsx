@@ -1,11 +1,11 @@
 import React, { useState, useEffect } from "react";
 import "./WissenModern.css";
 
-export function WissenKopf({ thema, icon, titel, untertitel }) {
-  return <header className="wissen-hero"><div className="wissen-eyebrow">WISSENSWELT · {thema}</div><div className="wissen-symbol" aria-hidden="true">{icon}</div><h1>{titel}</h1><p>{untertitel}</p></header>;
+export function WissenKopf({ thema, titel, untertitel }) {
+  return <header className="wissen-hero"><div className="wissen-eyebrow">WISSENSWELT · {thema}</div><h1>{titel}</h1><p>{untertitel}</p></header>;
 }
 export function WissenNavigation({ aktiv }) {
-  return <nav className="wissen-tabs" aria-label="Wissensthemen">{[["Bienen","🐝"],["Honig","🍯"],["Wachs","⬡"]].map(([name,icon])=><a key={name} href={"/wissen_"+name} aria-current={aktiv===name?"page":undefined}>{icon} {name}</a>)}</nav>;
+  return <nav className="wissen-tabs" aria-label="Wissensthemen">{["Bienen","Honig","Wachs"].map(name=><a key={name} href={"/wissen_"+name} aria-current={aktiv===name?"page":undefined}>{name}</a>)}</nav>;
 }
 export function WissenQuiz({ frage, antworten, richtig, erklaerung }) {
   const [wahl,setWahl]=useState(null);
