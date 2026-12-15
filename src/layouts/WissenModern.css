@@ -1,0 +1,28 @@
+.wissen-container.wissen-modern{padding:0;line-height:1.65;color:#26382d;min-width:0}
+.wissen-modern .wissen-hero{position:relative;overflow:hidden;padding:clamp(20px,4vw,36px);border-radius:20px;background:linear-gradient(135deg,#edf4e5,#fff4d8);border:1px solid #dce5d2;margin-bottom:16px;text-align:left}
+.wissen-modern .wissen-hero h1{color:#244b30;text-align:left;font-size:clamp(1.7rem,3.4vw,2.5rem);line-height:1.15;margin:12px 0}
+.wissen-modern .wissen-hero p{margin:0;max-width:60ch}
+.wissen-eyebrow{font-size:.72rem;letter-spacing:.13em;font-weight:800;color:#526c43}
+.wissen-symbol{float:right;font-size:2.5rem;line-height:1.1;margin-left:12px}
+.wissen-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+.wissen-tabs a{flex:1;min-width:70px;text-align:center;padding:9px 10px;border:1px solid #dce5d2;border-radius:10px;color:#285135;text-decoration:none;font-weight:700;background:#fff}
+.wissen-tabs a[aria-current=page]{background:#285135;color:#fff;border-color:#285135}
+.wissen-modern .einleitung{text-align:left;font-size:1rem;margin:0 0 20px}
+.wissen-modern .wissen-block{background:#fff;border:1px solid #dce5d2;border-radius:16px;padding:clamp(15px,3vw,25px);box-shadow:0 4px 16px #284b3010;margin:0 0 18px}
+.wissen-modern .wissen-block h2{text-align:left;color:#285135;font-size:1.25rem;margin:0 0 14px}
+.wissen-modern .wissen-block ol{padding-left:1.7rem;margin:0}
+.wissen-modern .wissen-block li{padding:8px 0;border-bottom:1px solid #edf0e9;margin:0}
+.wissen-modern .wissen-block li:last-child{border:0}
+.wissen-modern .wissen-block li::marker{font-weight:800;color:#916218}
+.wissen-quiz{background:#fff4d8;border:1px solid #e8d39b;border-radius:16px;padding:clamp(16px,3vw,25px);margin:0 0 22px}
+.wissen-quiz h2{text-align:left;font-size:1.25rem;color:#473a20;margin:8px 0 14px}
+.wissen-antworten{display:flex;flex-wrap:wrap;gap:8px}
+.wissen-antworten button{font:inherit;color:#285135;background:white;border:1px solid #aebfa3;border-radius:9px;padding:9px 14px;cursor:pointer}
+.wissen-antworten button[aria-pressed=true]{background:#285135;color:white}
+.wissen-quiz input[type=range]{width:100%;accent-color:#287d31;margin:12px 0}
+.wissen-zahl{font-size:clamp(1.15rem,3vw,1.8rem);font-weight:800;color:#805610}
+.wissen-modern .wachs-schritt{border:1px solid #dce5d2;border-radius:16px;padding:clamp(15px,3vw,24px);margin:0 0 18px;background:#fff}
+.wachs-schritt h2{text-align:left;color:#285135;font-size:1.25rem;margin:0 0 12px}
+.wissen-modern .wachs-schritt p img{display:block;width:auto;max-width:100%;max-height:380px;margin:12px auto;border-radius:12px;box-shadow:none}
+.wissen-modern .wachs-schritt button.wachs-foto{display:block;border:0;background:none;padding:0;margin:12px auto;cursor:zoom-in;max-width:100%}
+.wissen-modern .wachs-foto img{margin:0}
