@@ -1,8 +1,7 @@
-import React, { useState } from "react";
+import React from "react";
 import HauptLayout from "../layouts/HauptLayout";
 
 export default function Home() {
-  const [fullscreenSrc, setFullscreenSrc] = useState(null);
   return (
     <HauptLayout>
       
