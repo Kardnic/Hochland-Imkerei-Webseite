@@ -196,7 +196,7 @@ export default function HauptLayout({ children, hideRight = false, rightContent 
       {/* Footer */}
       <footer className="footer">
         <p>
-          &copy; 2025 Hochland Imkerei Heistern |{" "}
+          &copy; 2026 Hochland Imkerei Heistern |{" "}
           <a href="/impressum">Impressum</a>
         </p>
       </footer>
